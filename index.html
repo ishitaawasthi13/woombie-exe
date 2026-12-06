@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <title>Birthday release</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked">
+  <a class="skip-link" href="#s1">Skip to content</a>
+
+  <!-- Persistent chrome: version label (opens the hidden shell), progress, music -->
+  <header class="site-header">
+    <button class="ver mono" id="ver-btn" type="button" aria-haspopup="dialog"></button>
+
+    <nav class="progress" aria-label="Progress">
+      <ol id="progress-list"></ol>
+    </nav>
+
+    <div class="player" id="player" role="group" aria-label="Music">
+      <button class="player__btn" id="play-btn" type="button">
+        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"/></svg>
+      </button>
+      <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="player__label mono" id="track-label"></span>
+      <button class="player__btn" id="mute-btn" type="button">
+        <svg class="icon-sound" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.2h2.2L6 1.8v8.4L3.2 7.8H1z"/><path class="wave" d="M7.6 4a2.8 2.8 0 0 1 0 4M9 2.6a4.8 4.8 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <svg class="icon-muted" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.2h2.2L6 1.8v8.4L3.2 7.8H1z"/><path d="M7.4 4.4l3.2 3.2M10.6 4.4L7.4 7.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 01 · TERMINAL -->
+    <section class="section s1" id="s1" data-index="1" aria-labelledby="s1-title">
+      <div class="wrap s1__grid">
+        <dl class="meta mono" id="s1-meta"></dl>
+
+        <div class="s1__body">
+          <div class="s1__logwrap" id="s1-logwrap">
+            <div class="s1__log mono" id="s1-log" aria-live="off"></div>
+            <p class="skip-hint mono" id="skip-hint"></p>
+          </div>
+          <div class="s1__intro" id="s1-intro" hidden>
+            <h1 class="display" id="s1-title"></h1>
+            <p class="lede" id="s1-sub"></p>
+            <button class="btn btn--primary mono" id="execute-btn" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · SYSTEM PROFILE -->
+    <section class="section s2" id="s2" data-index="2" aria-labelledby="s2-title" hidden>
+      <div class="wrap s2__grid">
+        <div class="s2__head">
+          <h2 class="display display--md" id="s2-title" data-reveal></h2>
+          <dl class="specs mono" id="specs" data-reveal></dl>
+        </div>
+        <div class="s2__attrs">
+          <h3 class="mono label" id="attrs-heading" data-reveal></h3>
+          <ol class="attrs" id="attrs"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · BEYOND THE CODE -->
+    <section class="section s3" id="s3" data-index="3" aria-labelledby="s3-title" hidden>
+      <div class="wrap">
+        <h2 class="display display--md" id="s3-title" data-reveal></h2>
+        <ul class="statements" id="statements"></ul>
+      </div>
+    </section>
+
+    <!-- 04 · UNCOMMITTED CHANGES -->
+    <section class="section s4" id="s4" data-index="4" aria-labelledby="s4-title" hidden>
+      <div class="wrap s4__wrap">
+        <h2 class="display display--md s4__title" id="s4-title" data-reveal></h2>
+
+        <div class="diff" id="diff" data-reveal>
+          <div class="diff__bar mono">
+            <span id="diff-file"></span>
+            <span id="diff-stat" class="diff__stat"></span>
+          </div>
+          <pre class="diff__meta mono" id="diff-meta"></pre>
+          <div class="diff__hunk mono" id="diff-hunk" aria-hidden="true"></div>
+          <div class="diff__actions">
+            <button class="btn btn--primary mono" id="review-btn" type="button" aria-expanded="false" aria-controls="letter"></button>
+          </div>
+        </div>
+
+        <div class="letter-wrap" id="letter-wrap">
+          <div class="letter-wrap__inner">
+            <article class="letter" id="letter" tabindex="-1" aria-labelledby="letter-title">
+              <p class="letter__meta mono" id="letter-meta"></p>
+              <h3 class="letter__title" id="letter-title"></h3>
+              <div class="letter__body" id="letter-body"></div>
+              <p class="letter__sig" id="letter-sig"></p>
+              <div class="letter__actions">
+                <button class="btn btn--ink mono" id="deploy-btn" type="button"></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 05 · FINAL DEPLOYMENT (full-screen layer that wipes in over the letter) -->
+  <section class="s5" id="s5" data-index="5" aria-labelledby="s5-title" hidden>
+    <div class="wrap s5__wrap">
+      <ul class="buildlog mono" id="buildlog"></ul>
+      <h2 class="display display--xl" id="s5-title"></h2>
+      <p class="s5__birthday" id="s5-bday"></p>
+      <p class="lede s5__msg" id="s5-msg"></p>
+      <div class="s5__foot">
+        <p class="mono s5__sign" id="s5-sign"></p>
+        <button class="btn btn--primary mono" id="restart-btn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden shell -->
+  <dialog class="term" id="term" aria-labelledby="term-title">
+    <div class="term__bar mono">
+      <span id="term-title"></span>
+      <button class="term__close mono" id="term-close" type="button"></button>
+    </div>
+    <div class="term__out mono" id="term-out" role="log" aria-live="polite"></div>
+    <form class="term__form mono" id="term-form" autocomplete="off">
+      <label class="term__prompt" id="term-prompt" for="term-input"></label>
+      <input class="term__input mono" id="term-input" type="text" inputmode="text"
+             enterkeyhint="send" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </form>
+  </dialog>
+
+  <audio id="audio" preload="none" loop></audio>
+
+  <noscript><p style="padding:2rem;font-family:monospace">This page needs JavaScript enabled.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
